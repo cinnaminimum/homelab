@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
+#
+# https://devenv.sh/reference/yaml-options/
+
+inputs:
+  git-hooks:
+    url: github:cachix/git-hooks.nix
+
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+
+secretspec:
+  enable: true
+  provider: bitwarden

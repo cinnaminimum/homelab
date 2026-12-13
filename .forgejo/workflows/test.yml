@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+
+name: CI
+
+on: # yamllint disable-line rule:truthy
+  - push
+  - pull_request
+
+jobs:
+  ci:
+    runs-on: codeberg-small-lazy
+    # yamllint disable-line rule:line-length
+    container: catthehacker/ubuntu:act-latest@sha256:c58e2b364da03b0c804c7d660f2ecbedf2f221a382b9baa0b344b0144780ff43
+    env:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+      SECRETSPEC_PROVIDER: env
+
+    steps:
+      - name: Install system dependencies
+        run: |
+          apt-get update
+          apt-get install -y locales
+          locale-gen $LANG
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          path: ansible_collections/cinnaminimum/homelab
+
+      - name: Install Nix
+        # yamllint disable-line rule:line-length
+        uses: https://github.com/cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
+
+      - name: Set up Cachix
+        uses: https://github.com/cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        with:
+          name: cinnaminimum-homelab
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - name: Set up uv cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/uv
+          key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}
+          restore-keys: ${{ runner.os }}-uv-
+
+      - name: Set up ansible cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.ansible
+          # yamllint disable-line rule:line-length
+          key: ${{ runner.os }}-ansible-${{ hashFiles('galaxy.yml', 'requirements.txt', 'dev-requirements.txt') }}
+          restore-keys: ${{ runner.os }}-ansible-
+
+      - name: Install devenv.sh
+        run: nix profile add nixpkgs#devenv
+        working-directory: ansible_collections/cinnaminimum/homelab
+
+      - name: Run tests
+        run: devenv test
+        working-directory: ansible_collections/cinnaminimum/homelab
+
+      - name: Run build
+        run: devenv tasks run build
+        working-directory: ansible_collections/cinnaminimum/homelab
+
+      - name: Remove docs bloat
+        run: rm -rf build/docs/.venv build/docs/build/doctrees
+        working-directory: ansible_collections/cinnaminimum/homelab
+
+      - name: Upload build artifact
+        # yamllint disable-line rule:line-length
+        uses: https://data.forgejo.org/forgejo/upload-artifact@cb8afe72b42edc798abfb8fcb556cf660d894245 # v5
+        with:
+          name: ${{ forgejo.event.repository.name }}-${{ env.FORGEJO_SHA }}
+          path: ansible_collections/cinnaminimum/homelab/build/*
+
+      - name: Deploy docs
+        # yamllint disable-line rule:line-length
+        uses: https://codeberg.org/git-pages/action@2b24bbb7ff943d3c8fe1df91326adec66daea6dd # v2.2.0
+        if: ${{ forge.ref_type == 'tag' && forge.server_url == 'https://codeberg.org' }}
+        with:
+          # yamllint disable-line rule:line-length
+          site: https://${{ forge.repository_owner }}.codeberg.page/${{ forgejo.event.repository.name }}/
+          token: ${{ forge.token }}
+          source: ansible_collections/cinnaminimum/homelab/build/docs/build/html/

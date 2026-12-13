@@ -8,10 +8,10 @@ from ansible.plugins.action import ActionBase
 
 
 try:
-    from ansible_collections.ansible.utils.plugins.module_utils.common.argspec_validate import (  # type: ignore
+    from ansible_collections.ansible.utils.plugins.module_utils.common.argspec_validate import (
         AnsibleArgSpecValidator,
     )
-    from ansible_collections.ansible.utils.plugins.modules.fact_diff import (  # type: ignore
+    from ansible_collections.ansible.utils.plugins.modules.fact_diff import (
         DOCUMENTATION,
     )
 except ImportError:

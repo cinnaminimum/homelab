@@ -1,19 +1,9 @@
-# /// script
-# requires-python = ">=3.14"
-# dependencies = [
-#     "pyyaml>=6.0.3",
-# ]
-# ///
 from os import environ
 from pathlib import Path
 from subprocess import run
 from sys import stderr, stdin, stdout
 
 from yaml import safe_load
-
-
-def _run(*args, **kwargs):
-    run(*args, check=True, stderr=stderr, stdin=stdin, stdout=stdout, **kwargs)
 
 
 def main():
@@ -40,6 +30,10 @@ def main():
 
     print(f"Released v{version}")
     print("Be sure to push commit and tag")
+
+
+def _run(*args, **kwargs):
+    run(*args, check=True, stderr=stderr, stdin=stdin, stdout=stdout, **kwargs)
 
 
 if __name__ == "__main__":

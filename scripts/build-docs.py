@@ -41,13 +41,7 @@ def main():
         ]
     )
 
-    venv = build_dir / ".venv"
-    if not venv.exists():
-        _run(["uv", "venv"], cwd=build_dir)
-
-    _run(["uv", "add", "--requirements", "requirements.txt"], cwd=build_dir)
-
-    _run(["uv", "run", "bash", "build.sh"], cwd=build_dir)
+    _run(["bash", "build.sh"], cwd=build_dir)
 
 
 if __name__ == "__main__":

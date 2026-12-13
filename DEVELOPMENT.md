@@ -1,11 +1,10 @@
 # Development
 
-The development (and CI) environment is managed with
-[mise](https://mise.jdx.dev/).
+The development (and CI) environment is managed with [devenv](https://devenv.sh).
 
 ## Testing
 
-Use `mise run test` to run _most_ (sanity and units) tests. See below for
+Use `devenv test` to run _most_ (sanity and units) tests. See below for
 information about running [integration tests](#integration-tests).
 
 ### Integration tests
@@ -16,7 +15,7 @@ production environment).**
 Integration tests are not included in the regular testing workflow due to their
 requirements (namely systemd, which does not typically run in OCI containers).
 The recommended approach is to run them in a dedicated test environment (e.g.
-throwaway debian VM) with `mise run test:ansible:integration -- --target
+throwaway debian VM) with `ansible-test integration --target
 ssh:user@testhost,python=3.xx`. Note that specifying the python interpreter
 version of the host is required.
 
@@ -29,10 +28,10 @@ New content can be scaffolded with `ansible-creator`.
 A new role can be scaffolded by running:
 
 ```bash
-mise exec -- ansible-creator add resource role role_name
+ansible-creator add resource role role_name
 ```
 
 ## Releasing a new version
 
-Use `mise run release` to release a new version. This will pull the version
+Use `devenv tasks run release` to release a new version. This will pull the version
 number from `galaxy.yml`, which must be updated manually.
