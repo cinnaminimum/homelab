@@ -73,7 +73,7 @@ See the [changelog](CHANGELOG.rst).
 
 ## Provenance
 
-Proudly written with 100% natural stupidity.
+Proudly written with 100% natural stupidity[^*].
 
 ## Development
 
@@ -82,3 +82,5 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for more information.
 ## License
 
 [GPL-3.0-only](LICENSE.md)
+
+[^*]: This project is written non-agentically.  LLM use has not been avoided entirely.
