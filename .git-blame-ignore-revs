@@ -27,3 +27,6 @@ a415f5359ac915f4529474862a3a2e9e8a596eab
 
 # 2026-11-08 | style: Sort keys in traefik metadata
 afe0fbc4c629d24f1d6119d8fc3c001a0e1b80e9
+
+# 2026-12-15 | style: Re-flow DEVELOPMENT.md to 100 char width
+58c76aab617ad18fb38ea51cfc1118ac9d961f53
