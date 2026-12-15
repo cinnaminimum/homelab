@@ -19,6 +19,15 @@ throwaway debian VM) with `ansible-test integration --target
 ssh:user@testhost,python=3.xx`. Note that specifying the python interpreter
 version of the host is required.
 
+## Debugging
+
+Attaching a debugger to unit tests can be tricky due to multiple processes being involved.  A
+strategy that has been successful is to call pytest directly and limit subprocesses:
+
+```bash
+pytest -n 0 tests/unit/test_foo.py
+```
+
 ## Adding new content
 
 New content can be scaffolded with `ansible-creator`.
