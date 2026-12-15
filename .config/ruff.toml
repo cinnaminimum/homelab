@@ -4,6 +4,7 @@ line-length = 100
 
 [lint]
 extend-select = ["E711", "E712", "I"]
+ignore = ["EXE001"]
 
 [lint.flake8-comprehensions]
 allow-dict-calls-with-keyword-arguments = true
