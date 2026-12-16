@@ -43,7 +43,7 @@ from ansible.utils.display import Display
 display = Display()
 
 
-class LookupModule(LookupBase):  # type: ignore[misc]
+class LookupModule(LookupBase):
     """
     Custom Ansible lookup plugin: sample_lookup
     A custom lookup plugin for Ansible.

@@ -22,7 +22,7 @@ if TYPE_CHECKING:
     from typing import Any
 
 
-class ActionModule(ActionBase):  # type: ignore[misc]
+class ActionModule(ActionBase):
     """
     Custom Ansible action plugin: sample_action
     A custom action plugin for Ansible.
