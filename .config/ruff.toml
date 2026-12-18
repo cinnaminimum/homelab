@@ -1,4 +1,6 @@
 #:schema https://www.schemastore.org/ruff.json
+#
+# https://docs.astral.sh/ruff/configuration/
 
 line-length = 100
 
