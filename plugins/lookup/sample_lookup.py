@@ -1,6 +1,4 @@
 # sample_lookup.py - A custom lookup plugin for Ansible.
-
-# sample_lookup.py - A custom lookup plugin for Ansible.
 # Author: Your Name (@username)
 # Copyright 2020 Red Hat
 # GNU General Public License v3.0+
