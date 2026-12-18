@@ -1,3 +1,5 @@
+"""Install ade environment."""
+
 from argparse import ArgumentParser
 from pathlib import Path
 from subprocess import run
@@ -9,7 +11,7 @@ VENV_NAME: Final = ".venv"
 
 
 def main(args: list[str]) -> None:
-    """Install ade environment.
+    """Script main entrypoint.
 
     Args:
         args: Arguments to parse
@@ -18,7 +20,6 @@ def main(args: list[str]) -> None:
     inserting `build_ignore` even though it breaks builds that use `manifest`.  Prints the path to
     the created venv to STDOUT.
     """
-
     parser = ArgumentParser(prog="ade-install", description="Install ade environment")
     parser.add_argument("-f", "--force", action="store_true")
 

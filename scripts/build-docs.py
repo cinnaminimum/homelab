@@ -1,3 +1,5 @@
+"""Build documentation site with antsibull-docs."""
+
 from pathlib import Path
 from subprocess import run
 from sys import stderr, stdin, stdout
@@ -13,6 +15,7 @@ def _run(*args, **kwargs):
 
 
 def main():
+    """Entry point for script execution."""
     build_dir = Path(BUILD_DIR)
     build_dir.mkdir(parents=True, exist_ok=True, mode=0o755)
 

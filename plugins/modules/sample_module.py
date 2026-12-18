@@ -3,6 +3,7 @@
 # Author: Your Name (@username)
 # License: GPL-3.0-or-later
 # GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+"""Scaffolded sample module."""
 
 DOCUMENTATION = """
     module: sample_module
@@ -55,7 +56,7 @@ def _sample_module(name: str) -> str:
 
 
 def main() -> None:
-    """Entry point for module execution"""
+    """Entry point for module execution."""
     argument_spec = dict(
         name=dict(type="str", required=True),
     )

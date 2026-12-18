@@ -1,6 +1,7 @@
 # sample_filter.py - A custom filter plugin for Ansible.
 # Author: Your Name
 # License: GPL-3.0-or-later
+"""Scaffolded sample filter plugin."""
 
 from typing import TYPE_CHECKING
 

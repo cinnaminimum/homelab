@@ -5,6 +5,7 @@
 # Copyright 2020 Red Hat
 # GNU General Public License v3.0+
 # (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
+"""Scaffolded sample lookup plugin."""
 
 DOCUMENTATION = """
     name: sample_lookup
@@ -44,8 +45,8 @@ display = Display()
 
 
 class LookupModule(LookupBase):
-    """
-    Custom Ansible lookup plugin: sample_lookup
+    """Custom Ansible lookup plugin: sample_lookup.
+
     A custom lookup plugin for Ansible.
     """
 
@@ -55,8 +56,7 @@ class LookupModule(LookupBase):
         variables: dict[str, Any] | None = None,
         **kwargs: dict[str, Any],
     ) -> list[str]:
-        """
-        Run the lookup with the specified terms.
+        """Run the lookup with the specified terms.
 
         Args:
             terms: A list of terms to lookup.

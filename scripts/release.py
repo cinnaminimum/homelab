@@ -1,3 +1,5 @@
+"""Release cinnaminimum.homelab to ansible-galaxy."""
+
 from os import environ
 from pathlib import Path
 from subprocess import run
@@ -7,6 +9,7 @@ from yaml import safe_load
 
 
 def main():
+    """Entry point for script execution."""
     token = environ["HOMELAB_ANSIBLE_GALAXY_TOKEN"]
 
     with open("galaxy.yml") as f:

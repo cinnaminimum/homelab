@@ -1,5 +1,6 @@
 # sample_action.py
 # GNU General Public License v3.0+
+"""Scaffolded sample action."""
 
 DOCUMENTATION = """
     module: sample_action

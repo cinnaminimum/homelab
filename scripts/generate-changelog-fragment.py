@@ -1,3 +1,5 @@
+"""Create a changelog fragment stub at changelogs/fragments/."""
+
 from pathlib import Path
 from subprocess import run
 from time import time
@@ -31,6 +33,7 @@ CONTENT = """
 
 
 def main():
+    """Entry point for script execution."""
     process = run(["git", "branch", "--show-current"], check=True, capture_output=True, text=True)
     filename = f"{int(time())}_{process.stdout.rstrip()}.yml"
     path = Path("changelogs", "fragments", filename)

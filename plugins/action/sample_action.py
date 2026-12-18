@@ -1,6 +1,7 @@
 # sample_action.py - A custom action plugin for Ansible.
 # Author: Your Name
 # License: GPL-3.0-or-later
+"""Scaffolded sample action plugin."""
 
 from typing import TYPE_CHECKING
 
@@ -23,8 +24,8 @@ if TYPE_CHECKING:
 
 
 class ActionModule(ActionBase):
-    """
-    Custom Ansible action plugin: sample_action
+    """Custom Ansible action plugin: sample_action.
+
     A custom action plugin for Ansible.
     """
 
@@ -50,8 +51,7 @@ class ActionModule(ActionBase):
         tmp: str | None = None,
         task_vars: "dict[str, Any] | None" = None,
     ) -> "dict[str, Any]":
-        """
-        Executes the action plugin.
+        """Executes the action plugin.
 
         Args:
             tmp: Temporary path provided by Ansible for the module execution. Defaults to None.

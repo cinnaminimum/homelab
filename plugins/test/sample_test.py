@@ -1,6 +1,7 @@
 # sample_test.py - A custom test plugin for Ansible.
 # Author: Your Name
 # License: GPL-3.0-or-later
+"""Scaffolded sample test."""
 
 from typing import TYPE_CHECKING
 
