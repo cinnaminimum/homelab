@@ -55,7 +55,7 @@ jobs:
           restore-keys: ${{ runner.os }}-ansible-
 
       - name: Install devenv.sh
-        run: nix profile add nixpkgs#devenv
+        run: nix profile add github:cachix/devenv-nixpkgs/rolling#devenv
         working-directory: ansible_collections/cinnaminimum/homelab
 
       - name: Run tests
