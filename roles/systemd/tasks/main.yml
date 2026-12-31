@@ -1,0 +1,7 @@
+# yamllint disable-line rule:line-length
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/tasks
+
+- name: Set systemd facts
+
+  ansible.builtin.set_fact:
+    systemd_system_dir: /etc/systemd/system/
