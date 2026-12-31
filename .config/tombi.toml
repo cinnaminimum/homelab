@@ -2,6 +2,9 @@
 #
 # https://tombi-toml.github.io/tombi/main/docs/configuration/
 
+[files]
+exclude = ["uv.lock"]
+
 [format.rules]
 key-value-equals-sign-alignment = false
 line-width = 100
