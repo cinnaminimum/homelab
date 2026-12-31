@@ -3,6 +3,8 @@
   enterShell = ''
     venv_path="$(ade-install)/bin"
     PATH="''${venv_path}:''${PATH}"
+
+    hello
   '';
 
   env = {
@@ -80,6 +82,10 @@
     };
   };
 
+  packages = with pkgs; [
+    shellcheck
+  ];
+
   profiles = {
     development.module = {
       packages = with pkgs; [
@@ -118,6 +124,13 @@
       description = "Release to Ansible Galaxy";
       exec = ''
         python "${config.devenv.root}/script/release.py" "$@"
+      '';
+    };
+
+    hello = {
+      description = "Check tool versions";
+      exec = ''
+        ${pkgs.bash.meta.mainProgram} scripts/hello.sh "$@"
       '';
     };
   };
