@@ -1,4 +1,6 @@
 #:schema https://www.schemastore.org/tombi.json
+#
+# https://tombi-toml.github.io/tombi/main/docs/configuration/
 
 [format.rules]
 key-value-equals-sign-alignment = false
