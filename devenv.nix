@@ -100,6 +100,8 @@
     };
   };
 
+  stdenv = pkgs.stdenvNoCC;
+
   tasks = {
     "build:collection" = {
       description = "Build an Ansible collection artifact that can be published to Ansible Galaxy";
