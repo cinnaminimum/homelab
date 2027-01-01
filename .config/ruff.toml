@@ -5,7 +5,7 @@
 line-length = 100
 
 [lint]
-extend-select = ["D", "E711", "E712", "I"]
+extend-select = ["D", "E711", "E712", "I", "N8"]
 ignore = ["EXE001"]
 
 [lint.flake8-comprehensions]
