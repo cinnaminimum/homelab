@@ -127,104 +127,159 @@
   tasks = {
     "build:collection" = {
       description = "Build an Ansible collection artifact that can be published to Ansible Galaxy";
-      exec = "ansible-galaxy collection build --force --output-path build";
+      exec = ''
+        ansible-galaxy collection build \
+          --force \
+          --output-path build
+      '';
     };
 
     "build:docs" = {
       description = "Build documentation";
-      exec = "build-docs";
+      exec = ''
+        build-docs
+      '';
     };
 
     "changelog:fragment" = {
       description = "Generate a changelog fragment";
-      exec = "generate-changelog-fragment";
+      exec = ''
+        generate-changelog-fragment
+      '';
     };
 
     "format:ruff" = {
       description = "Format python files with ruff";
-      exec = "${pkgs.ruff.meta.mainProgram} format --config .config/ruff.toml";
+      exec = ''
+        ${pkgs.ruff.meta.mainProgram} format \
+          --config .config/ruff.toml
+      '';
     };
 
     "format:rumdl" = {
       description = "Format markdown files with rumdl";
-      exec = "${pkgs.rumdl.meta.mainProgram} fmt";
+      exec = ''
+        ${pkgs.rumdl.meta.mainProgram} fmt
+      '';
     };
 
     "format:tombi" = {
       description = "Format toml files with tombi";
-      exec = "${pkgs.tombi.meta.mainProgram} format";
+      exec = ''
+        ${pkgs.tombi.meta.mainProgram} format
+      '';
     };
 
     "format:check:ruff" = {
       description = "Check formatting of python files with ruff";
-      exec = "${pkgs.ruff.meta.mainProgram} format --check --config .config/ruff.toml";
+      exec = ''
+        ${pkgs.ruff.meta.mainProgram} format \
+          --check \
+          --config .config/ruff.toml
+      '';
     };
 
     "format:check:rumdl" = {
       description = "Check formatting of markdown files with rumdl";
-      exec = "${pkgs.rumdl.meta.mainProgram} fmt --check";
+      exec = ''
+        ${pkgs.rumdl.meta.mainProgram} fmt \
+          --check
+      '';
     };
 
     "format:check:tombi" = {
       description = "Check formatting of toml files with tombi";
-      exec = "${pkgs.tombi.meta.mainProgram} format --check";
+      exec = ''
+        ${pkgs.tombi.meta.mainProgram} format \
+          --check
+      '';
     };
 
     "lint:ansible" = {
       description = "Lint ansible files with ansible-lint";
-      exec = "ansible-lint";
+      exec = ''
+        ansible-lint
+      '';
     };
 
     "lint:changelog:basic" = {
       description = "Check changelog fragments for syntax errors";
-      exec = "antsibull-changelog lint";
+      exec = ''
+        antsibull-changelog lint
+      '';
     };
 
     "lint:changelog:yaml" = {
       description = "Check syntax of changelogs/changelog.yaml file";
-      exec = "antsibull-changelog lint-changelog-yaml changelogs/changelog.yaml";
+      exec = ''
+        antsibull-changelog lint-changelog-yaml changelogs/changelog.yaml
+      '';
     };
 
     "lint:docs" = {
       description = "Run antsibull-docs linter";
-      exec = "antsibull-docs lint-collection-docs --check-extra-docs-refs --plugin-docs --skip-rstcheck .";
+      exec = ''
+        antsibull-docs lint-collection-docs \
+          --check-extra-docs-refs \
+          --plugin-docs \
+          --skip-rstcheck \
+          .
+      '';
     };
 
     "lint:ruff" = {
       description = "Lint python files with ruff";
-      exec = "${pkgs.ruff.meta.mainProgram} check --config .config/ruff.toml";
+      exec = ''
+        ${pkgs.ruff.meta.mainProgram} check \
+          --config .config/ruff.toml
+      '';
     };
 
     "lint:rumdl" = {
       description = "Lint markdown files with rumdl";
-      exec = "${pkgs.rumdl.meta.mainProgram} check";
+      exec = ''
+        ${pkgs.rumdl.meta.mainProgram} check
+      '';
     };
 
     "lint:tombi" = {
       description = "Lint toml files with tombi";
-      exec = "${pkgs.tombi.meta.mainProgram} lint";
+      exec = ''
+        ${pkgs.tombi.meta.mainProgram} lint
+      '';
     };
 
     "lint:ty" = {
       description = "Type-check python files with ty";
-      exec = "${pkgs.ty.meta.mainProgram} check";
+      exec = ''
+        ${pkgs.ty.meta.mainProgram} check
+      '';
     };
 
     "release:all" = {
       description = "Release a new version";
-      exec = "release";
+      exec = ''
+        release
+      '';
     };
 
     "test:sanity" = {
       before = [ "devenv:enterTest" ];
       description = "Run ansible sanity tests";
-      exec = "ansible-test sanity --python ${config.languages.python.package.pythonVersion}";
+      exec = ''
+        ansible-test sanity \
+          --python ${config.languages.python.package.pythonVersion}
+      '';
     };
 
     "test:units" = {
       before = [ "devenv:enterTest" ];
       description = "Run ansible unit tests";
-      exec = "ansible-test units --python ${config.languages.python.package.pythonVersion} --venv";
+      exec = ''
+        ansible-test units \
+          --python ${config.languages.python.package.pythonVersion} \
+          --venv
+      '';
     };
   };
 }
