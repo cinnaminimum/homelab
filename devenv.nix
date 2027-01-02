@@ -6,9 +6,9 @@
   '';
 
   env = {
-    ANSIBLE_CONFIG = ".config/ansible.cfg";
+    ANSIBLE_CONFIG = "${config.devenv.root}/.config/ansible.cfg";
     UV_PYTHON_DOWNLOADS = "never";
-    YAMLLINT_CONFIG_FILE = ".config/yamllint.yml";
+    YAMLLINT_CONFIG_FILE = "${config.devenv.root}/.config/yamllint.yml";
   };
 
   git-hooks = {
@@ -31,7 +31,7 @@
 
       commitlint = {
         enable = true;
-        entry = "${pkgs.commitlint.meta.mainProgram} --config .config/commitlint.yml --edit";
+        entry = ''${pkgs.commitlint.meta.mainProgram} --config "${config.devenv.root}/.config/commitlint.yml" --edit'';
         name = "Commitlint";
         pass_filenames = false;
         stages = [ "commit-msg" ];
@@ -41,12 +41,12 @@
 
       ruff = {
         enable = true;
-        entry = "${pkgs.ruff.meta.mainProgram} check --config .config/ruff.toml --fix";
+        entry = ''${pkgs.ruff.meta.mainProgram} check --config "${config.devenv.root}/.config/ruff.toml" --fix'';
       };
 
       ruff-format = {
         enable = true;
-        entry = "${pkgs.ruff.meta.mainProgram} format --config .config/ruff.toml";
+        entry = ''${pkgs.ruff.meta.mainProgram} format --config "${config.devenv.root}/.config/ruff.toml"'';
       };
 
       rumdl.enable = true;
@@ -130,7 +130,7 @@
       exec = ''
         ansible-galaxy collection build \
           --force \
-          --output-path build
+          --output-path "${config.devenv.root}/build"
       '';
     };
 
@@ -152,7 +152,7 @@
       description = "Format python files with ruff";
       exec = ''
         ${pkgs.ruff.meta.mainProgram} format \
-          --config .config/ruff.toml
+          --config "${config.devenv.root}/.config/ruff.toml"
       '';
     };
 
@@ -175,7 +175,7 @@
       exec = ''
         ${pkgs.ruff.meta.mainProgram} format \
           --check \
-          --config .config/ruff.toml
+          --config "${config.devenv.root}/.config/ruff.toml"
       '';
     };
 
@@ -212,7 +212,7 @@
     "lint:changelog:yaml" = {
       description = "Check syntax of changelogs/changelog.yaml file";
       exec = ''
-        antsibull-changelog lint-changelog-yaml changelogs/changelog.yaml
+        antsibull-changelog lint-changelog-yaml "${config.devenv.root}/changelogs/changelog.yaml"
       '';
     };
 
@@ -231,7 +231,7 @@
       description = "Lint python files with ruff";
       exec = ''
         ${pkgs.ruff.meta.mainProgram} check \
-          --config .config/ruff.toml
+          --config "${config.devenv.root}/.config/ruff.toml"
       '';
     };
 
