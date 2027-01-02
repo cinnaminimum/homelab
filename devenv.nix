@@ -94,8 +94,31 @@
   scripts = {
     ade-install = {
       description = "Install ade environment";
-      exec = ./scripts/ade-install.py;
-      package = config.languages.python.package;
+      exec = ''
+        ${config.languages.python.package.meta.mainProgram} \
+          "${config.devenv.root}/scripts/ade-install.py" "$@"
+      '';
+    };
+
+    build-docs = {
+      description = "Build documentation site with antsibull-docs";
+      exec = ''
+        python "${config.devenv.root}/scripts/build-docs.py" "$@";
+      '';
+    };
+
+    generate-changelog-fragment = {
+      description = "Generate a changelog fragment with antsibull-changelog";
+      exec = ''
+        python "${config.devenv.root}/scripts/generate-changelog-fragment.py" "$@"
+      '';
+    };
+
+    release = {
+      description = "Release to Ansible Galaxy";
+      exec = ''
+        python "${config.devenv.root}/script/release.py" "$@"
+      '';
     };
   };
 
@@ -109,12 +132,12 @@
 
     "build:docs" = {
       description = "Build documentation";
-      exec = "python scripts/build-docs.py";
+      exec = "build-docs";
     };
 
     "changelog:fragment" = {
       description = "Generate a changelog fragment";
-      exec = "python scripts/generate-changelog-fragment.py";
+      exec = "generate-changelog-fragment";
     };
 
     "format:ruff" = {
@@ -189,7 +212,7 @@
 
     "release:all" = {
       description = "Release a new version";
-      exec = "python scripts/release.py";
+      exec = "release";
     };
 
     "test:sanity" = {
