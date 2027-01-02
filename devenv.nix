@@ -84,7 +84,6 @@
     development.module = {
       packages = with pkgs; [
         ansible-language-server
-        bitwarden-cli
         git
         nil
         vscode-langservers-extracted
