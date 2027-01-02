@@ -41,7 +41,7 @@
 
       ruff = {
         enable = true;
-        entry = "${pkgs.ruff.meta.mainProgram} check --fix --config .config/ruff.toml";
+        entry = "${pkgs.ruff.meta.mainProgram} check --config .config/ruff.toml --fix";
       };
 
       ruff-format = {
@@ -104,7 +104,7 @@
   tasks = {
     "build:collection" = {
       description = "Build an Ansible collection artifact that can be published to Ansible Galaxy";
-      exec = "ansible-galaxy collection build --output-path build --force";
+      exec = "ansible-galaxy collection build --force --output-path build";
     };
 
     "build:docs" = {
@@ -164,7 +164,7 @@
 
     "lint:docs" = {
       description = "Run antsibull-docs linter";
-      exec = "antsibull-docs lint-collection-docs --plugin-docs --check-extra-docs-refs --skip-rstcheck .";
+      exec = "antsibull-docs lint-collection-docs --check-extra-docs-refs --plugin-docs --skip-rstcheck .";
     };
 
     "lint:ruff" = {
